@@ -287,10 +287,14 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.
   display: flex;
   align-items: center;
   padding: 9rem 0 4rem;
-  background: var(--marine);
+  /* Photo de chantier Unsplash + dégradé marine pour la lisibilité du texte.
+     Le dégradé est plus opaque à gauche (zone de texte) et s'éclaircit à droite. */
+  background:
+    linear-gradient(100deg, rgba(11,31,58,0.96) 0%, rgba(11,31,58,0.88) 42%, rgba(11,31,58,0.62) 100%),
+    var(--marine) url("https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1920&q=80") center/cover no-repeat;
   overflow: hidden;
 }
-.hero::before { opacity: 0.05; height: 55%; top: auto; bottom: 0; }
+.hero::before { opacity: 0.06; height: 55%; top: auto; bottom: 0; z-index: 1; }
 .hero__inner { position: relative; z-index: 2; max-width: 760px; }
 .hero__eyebrow { margin-bottom: 1.6rem; letter-spacing: 0.18em; }
 .hero h1 {
