@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salmom Construction — Construire avec le cœur · Depuis 2012 · Sénégal</title>
+<meta name="description" content="Salmom Construction : entreprise de construction, conception architecturale et réalisation de plans depuis 2012. Plus de dix ans d'expérience au Sénégal et pour la diaspora. Programme 1Mois1Toit.">
+<meta name="author" content="Salmom Construction">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Salmom Construction — Construire avec le cœur">
+<meta property="og:description" content="Construction, conception architecturale et réalisation de plans depuis 2012. Au Sénégal et pour la diaspora.">
+<meta property="og:locale" content="fr_FR">
+
+<!-- Google Fonts — seule dépendance externe autorisée -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<style>
+/* ============================================================
+   SALMOM CONSTRUCTION — Feuille de style unique
+   Esthétique : Solidité institutionnelle / Héritage 2012
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Spectral:wght@600;700&family=Source+Sans+3:wght@400;500;600&display=swap');
+
+/* ------------------------------------------------------------
+   1. TOKENS — Palette & variables globales
+   ------------------------------------------------------------ */
+:root {
+  /* Palette (6 tokens nommés) */
+  --marine:  #0B1F3A;   /* fond principal — bleu marine profond, solidité */
+  --gold:    #C9962E;   /* accent signature — doré institutionnel du logo */
+  --ivory:   #F7F4EC;   /* texte sur fond sombre, fond sections claires */
+  --steel-2: #142B4D;   /* sections alternées — bleu marine plus clair */
+  --fog:     #8B97AC;   /* texte secondaire — gris bleu neutre */
+  --clay:    #B5542E;   /* accent secondaire — terre cuite, chaleur africaine */
+
+  /* Typographie */
+  --font-display: 'Spectral', Georgia, 'Times New Roman', serif;
+  --font-body: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+
+  /* Espacements & rythme */
+  --section-pad: clamp(4rem, 9vw, 8rem);
+  --container: 1180px;
+  --radius-s: 4px;
+  --radius-m: 6px;
+
+  /* Transitions */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ------------------------------------------------------------
+   2. RESET & BASE
+   ------------------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  background: var(--marine);
+  color: var(--ivory);
+  line-height: 1.65;
+  font-size: 17px;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+ul { list-style: none; }
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.15; }
+
+/* Conteneur centré */
+.container {
+  width: min(100% - 2.5rem, var(--container));
+  margin-inline: auto;
+}
+
+/* Label / données — utilitaire */
+.eyebrow {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  display: inline-block;
+}
+
+/* ------------------------------------------------------------
+   3. MOTIF SVG — Élévation de bâtiment (signature visuelle)
+   Silhouettes d'immeubles à hauteurs variées + grille de fenêtres.
+   stroke gold, opacity faible, en repeating background.
+   ------------------------------------------------------------ */
+.elevation-bg {
+  position: relative;
+}
+.elevation-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='220' viewBox='0 0 360 220'%3E%3Cg fill='none' stroke='%23C9962E' stroke-width='1.2'%3E%3C!-- immeuble 1 (haut) --%3E%3Crect x='8' y='40' width='60' height='180'/%3E%3Cline x1='8' y1='70' x2='68' y2='70'/%3E%3Cline x1='8' y1='100' x2='68' y2='100'/%3E%3Cline x1='8' y1='130' x2='68' y2='130'/%3E%3Cline x1='8' y1='160' x2='68' y2='160'/%3E%3Cline x1='8' y1='190' x2='68' y2='190'/%3E%3Crect x='16' y='48' width='10' height='14'/%3E%3Crect x='34' y='48' width='10' height='14'/%3E%3Crect x='52' y='48' width='10' height='14'/%3E%3Crect x='16' y='78' width='10' height='14'/%3E%3Crect x='34' y='78' width='10' height='14'/%3E%3Crect x='52' y='78' width='10' height='14'/%3E%3Crect x='16' y='108' width='10' height='14'/%3E%3Crect x='34' y='108' width='10' height='14'/%3E%3Crect x='52' y='108' width='10' height='14'/%3E%3C!-- immeuble 2 (moyen) --%3E%3Crect x='88' y='90' width='52' height='130'/%3E%3Cline x1='88' y1='120' x2='140' y2='120'/%3E%3Cline x1='88' y1='150' x2='140' y2='150'/%3E%3Cline x1='88' y1='180' x2='140' y2='180'/%3E%3Crect x='96' y='98' width='9' height='13'/%3E%3Crect x='112' y='98' width='9' height='13'/%3E%3Crect x='128' y='98' width='9' height='13'/%3E%3Crect x='96' y='128' width='9' height='13'/%3E%3Crect x='112' y='128' width='9' height='13'/%3E%3Crect x='128' y='128' width='9' height='13'/%3E%3C!-- immeuble 3 (très haut) --%3E%3Crect x='160' y='20' width='46' height='200'/%3E%3Cline x1='160' y1='55' x2='206' y2='55'/%3E%3Cline x1='160' y1='90' x2='206' y2='90'/%3E%3Cline x1='160' y1='125' x2='206' y2='125'/%3E%3Cline x1='160' y1='160' x2='206' y2='160'/%3E%3Cline x1='160' y1='195' x2='206' y2='195'/%3E%3Crect x='168' y='28' width='9' height='13'/%3E%3Crect x='184' y='28' width='9' height='13'/%3E%3Crect x='168' y='63' width='9' height='13'/%3E%3Crect x='184' y='63' width='9' height='13'/%3E%3C!-- immeuble 4 (bas large) --%3E%3Crect x='226' y='120' width='70' height='100'/%3E%3Cline x1='226' y1='150' x2='296' y2='150'/%3E%3Cline x1='226' y1='180' x2='296' y2='180'/%3E%3Crect x='236' y='128' width='11' height='15'/%3E%3Crect x='256' y='128' width='11' height='15'/%3E%3Crect x='276' y='128' width='11' height='15'/%3E%3C!-- immeuble 5 (moyen-haut) --%3E%3Crect x='316' y='60' width='40' height='160'/%3E%3Cline x1='316' y1='95' x2='356' y2='95'/%3E%3Cline x1='316' y1='130' x2='356' y2='130'/%3E%3Cline x1='316' y1='165' x2='356' y2='165'/%3E%3Crect x='324' y='68' width='9' height='13'/%3E%3Crect x='340' y='68' width='9' height='13'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: bottom center;
+  background-size: 360px auto;
+  opacity: 0.05;
+}
+
+/* ------------------------------------------------------------
+   4. HEADER FIXE
+   ------------------------------------------------------------ */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  padding: 1.1rem 0;
+  background: transparent;
+  transition: background 0.35s var(--ease), padding 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.site-header.scrolled {
+  background: rgba(11, 31, 58, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 0.7rem 0;
+  box-shadow: 0 1px 0 rgba(201, 150, 46, 0.18);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+/* Logo deux lignes */
+.logo { line-height: 1; }
+.logo__main {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+.logo__sub {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.6em;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 0.18em;
+}
+
+/* Navigation desktop */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+.nav__links {
+  display: flex;
+  gap: 1.8rem;
+}
+.nav__links a {
+  font-weight: 500;
+  font-size: 0.81rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--fog);
+  position: relative;
+  padding: 0.3rem 0;
+  transition: color 0.25s var(--ease);
+}
+.nav__links a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%; height: 1.5px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease);
+}
+.nav__links a:hover,
+.nav__links a:focus-visible,
+.nav__links a.active { color: var(--gold); }
+.nav__links a.active::after { transform: scaleX(1); }
+
+/* CTA générique doré */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: var(--radius-s);
+  transition: transform 0.25s var(--ease), background 0.25s var(--ease), box-shadow 0.25s var(--ease), color 0.25s var(--ease);
+}
+.btn--gold {
+  background: var(--gold);
+  color: var(--marine);
+  padding: 0.85rem 2rem;
+}
+.btn--gold:hover,
+.btn--gold:focus-visible {
+  background: #d9a743;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(201, 150, 46, 0.3);
+}
+.btn--ghost {
+  background: transparent;
+  border: 1.5px solid var(--ivory);
+  color: var(--ivory);
+  padding: 0.85rem 2rem;
+}
+.btn--ghost:hover,
+.btn--ghost:focus-visible {
+  background: var(--ivory);
+  color: var(--marine);
+  transform: translateY(-2px);
+}
+.header-cta { padding: 0.65rem 1.4rem; font-size: 0.84rem; }
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  width: 30px;
+  padding: 4px;
+  z-index: 110;
+}
+.hamburger span {
+  height: 2px;
+  width: 100%;
+  background: var(--ivory);
+  border-radius: 2px;
+  transition: transform 0.3s var(--ease), opacity 0.3s var(--ease);
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Overlay mobile */
+.mobile-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 105;
+  background: var(--marine);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s var(--ease), visibility 0.35s var(--ease);
+}
+.mobile-overlay.open { opacity: 1; visibility: visible; }
+.mobile-overlay a {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.6rem;
+  color: var(--ivory);
+  transition: color 0.25s var(--ease);
+}
+.mobile-overlay a:hover { color: var(--gold); }
+
+/* ------------------------------------------------------------
+   5. HERO
+   ------------------------------------------------------------ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 9rem 0 4rem;
+  background: var(--marine);
+  overflow: hidden;
+}
+.hero::before { opacity: 0.05; height: 55%; top: auto; bottom: 0; }
+.hero__inner { position: relative; z-index: 2; max-width: 760px; }
+.hero__eyebrow { margin-bottom: 1.6rem; letter-spacing: 0.18em; }
+.hero h1 {
+  font-size: clamp(2.6rem, 7vw, 5.2rem);
+  margin-bottom: 1.6rem;
+  letter-spacing: -0.01em;
+}
+.hero h1 .line-1 {
+  display: block;
+  font-size: 0.55em;
+  font-weight: 600;
+  color: var(--ivory);
+}
+.hero h1 .line-2 {
+  display: block;
+  color: var(--gold);
+}
+.hero__sub {
+  font-size: 1.1rem;
+  color: var(--fog);
+  max-width: 480px;
+  margin-bottom: 2.4rem;
+}
+.hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 3.5rem;
+}
+
+/* Bloc stats */
+.hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.stat {
+  background: var(--steel-2);
+  border-radius: var(--radius-s);
+  padding: 1.1rem 1.5rem;
+  flex: 1 1 160px;
+  border-left: 3px solid var(--gold);
+}
+.stat__num {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.7rem;
+  color: var(--ivory);
+}
+.stat__label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--fog);
+}
+
+/* ------------------------------------------------------------
+   6. SECTIONS GÉNÉRIQUES
+   ------------------------------------------------------------ */
+section { padding-block: var(--section-pad); position: relative; }
+
+.section-light { background: var(--ivory); color: var(--marine); }
+.section-steel { background: var(--steel-2); color: var(--ivory); }
+.section-marine { background: var(--marine); color: var(--ivory); }
+
+.section-head { max-width: 640px; margin-bottom: 3.2rem; }
+.section-head.center { margin-inline: auto; text-align: center; }
+.section-head h2 {
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  margin-top: 0.7rem;
+}
+.section-light .section-head h2 { color: var(--marine); }
+.section-steel .section-head h2,
+.section-marine .section-head h2 { color: var(--ivory); }
+.section-head p { margin-top: 1rem; color: var(--fog); font-size: 1.05rem; }
+.section-light .section-head p { color: #4a5568; }
+
+/* ------------------------------------------------------------
+   7. SERVICES — grille 2×2
+   ------------------------------------------------------------ */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+.service-card {
+  background: var(--marine);
+  color: var(--ivory);
+  border-radius: var(--radius-m);
+  border-top: 3px solid var(--gold);
+  padding: 2.2rem 2rem;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 40px rgba(11, 31, 58, 0.25);
+}
+.service-card__icon {
+  width: 46px; height: 46px;
+  margin-bottom: 1.3rem;
+  color: var(--gold);
+}
+.service-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.7rem;
+  color: var(--ivory);
+}
+.service-card p { color: var(--fog); font-size: 0.98rem; }
+
+/* ------------------------------------------------------------
+   8. 1MOIS1TOIT
+   ------------------------------------------------------------ */
+.program {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 3.5rem;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+.program h2 { font-size: clamp(1.9rem, 4vw, 3rem); margin: 0.7rem 0 1.2rem; }
+.program p { color: var(--fog); margin-bottom: 2rem; }
+.program__points { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2.2rem; }
+.program__point {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  font-weight: 500;
+  color: var(--ivory);
+}
+.program__point svg { flex: 0 0 22px; width: 22px; height: 22px; color: var(--gold); margin-top: 3px; }
+
+/* Carte visuelle programme */
+.program__card {
+  background: var(--marine);
+  border-radius: var(--radius-m);
+  padding: 2.5rem 2rem;
+  border: 1px solid rgba(201, 150, 46, 0.25);
+  text-align: center;
+}
+.program__card .big {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 4.5rem;
+  color: var(--gold);
+  line-height: 1;
+}
+.program__card .unit { font-size: 1.05rem; color: var(--ivory); margin-bottom: 1.5rem; }
+.program__card .desc { color: var(--fog); font-size: 0.92rem; border-top: 1px solid rgba(139,151,172,0.2); padding-top: 1.3rem; }
+
+/* ------------------------------------------------------------
+   9. PROCESSUS — 4 étapes
+   ------------------------------------------------------------ */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  counter-reset: step;
+}
+.step {
+  position: relative;
+  padding-top: 1.5rem;
+  border-top: 2px solid rgba(11,31,58,0.12);
+}
+.step::before {
+  counter-increment: step;
+  content: "0" counter(step);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.4rem;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 0.6rem;
+  line-height: 1;
+}
+.step h3 { font-size: 1.18rem; color: var(--marine); margin-bottom: 0.5rem; }
+.step p { font-size: 0.94rem; color: #4a5568; }
+
+/* ------------------------------------------------------------
+   10. RÉALISATIONS — galerie
+   ------------------------------------------------------------ */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+  margin-bottom: 3rem;
+}
+.project {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--steel-2);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 1.4rem;
+  border: 1px solid rgba(201,150,46,0.12);
+  transition: transform 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.project:hover { transform: translateY(-4px); border-color: rgba(201,150,46,0.4); }
+/* placeholder motif diagonal subtil */
+.project::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(201,150,46,0.06) 0%, transparent 55%),
+    repeating-linear-gradient(45deg, rgba(247,244,236,0.018) 0 2px, transparent 2px 14px);
+}
+.project__icon {
+  position: absolute;
+  top: 1.2rem; right: 1.2rem;
+  width: 30px; height: 30px;
+  color: rgba(201,150,46,0.5);
+}
+.project__label {
+  position: relative;
+  z-index: 2;
+}
+.project__label .cat {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  font-weight: 600;
+}
+.project__label .name {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--ivory);
+  margin-top: 0.2rem;
+}
+.gallery-cta { text-align: center; }
+
+/* ------------------------------------------------------------
+   11. TÉMOIGNAGES
+   ------------------------------------------------------------ */
+.testimonials {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.testimonial {
+  background: var(--ivory);
+  border-radius: var(--radius-m);
+  padding: 2rem;
+  border-bottom: 3px solid var(--clay);
+  display: flex;
+  flex-direction: column;
+}
+.testimonial__quote {
+  font-family: var(--font-display);
+  color: var(--gold);
+  font-size: 3rem;
+  line-height: 0.7;
+  margin-bottom: 0.6rem;
+}
+.testimonial p { color: #3a4658; font-size: 1rem; flex: 1; }
+.testimonial__author { margin-top: 1.4rem; }
+.testimonial__author .who { font-weight: 600; color: var(--marine); display: block; }
+.testimonial__author .where {
+  font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--clay); font-weight: 600;
+}
+
+/* ------------------------------------------------------------
+   12. CONTACT
+   ------------------------------------------------------------ */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+.contact-info h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); margin: 0.7rem 0 1.2rem; }
+.contact-info p { color: var(--fog); margin-bottom: 1.8rem; }
+.contact-detail {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.1rem;
+  color: var(--ivory);
+}
+.contact-detail svg { width: 22px; height: 22px; color: var(--gold); flex: 0 0 22px; }
+.contact-socials { display: flex; gap: 1rem; margin-top: 2rem; }
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.2rem;
+  border: 1px solid rgba(201,150,46,0.4);
+  border-radius: var(--radius-s);
+  color: var(--ivory);
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: background 0.25s var(--ease), transform 0.25s var(--ease);
+}
+.social-btn:hover { background: var(--steel-2); transform: translateY(-2px); }
+.social-btn svg { width: 18px; height: 18px; color: var(--gold); }
+
+.diaspora-note {
+  margin-top: 2rem;
+  padding: 1.1rem 1.3rem;
+  background: var(--steel-2);
+  border-left: 3px solid var(--clay);
+  border-radius: var(--radius-s);
+  font-size: 0.92rem;
+  color: var(--ivory);
+}
+
+/* Formulaire */
+.contact-form {
+  background: var(--steel-2);
+  padding: 2.5rem;
+  border-radius: var(--radius-m);
+  border-top: 3px solid var(--gold);
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.field { margin-bottom: 1.2rem; }
+.field label {
+  display: block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  background: var(--marine);
+  border: 1px solid rgba(139,151,172,0.25);
+  border-radius: var(--radius-s);
+  color: var(--ivory);
+  font-family: inherit;
+  font-size: 0.98rem;
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.field input::placeholder,
+.field textarea::placeholder { color: rgba(139,151,172,0.7); }
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201,150,46,0.18);
+}
+.field textarea { resize: vertical; min-height: 120px; }
+.contact-form .btn--gold { width: 100%; margin-top: 0.4rem; }
+.form-note { font-size: 0.82rem; color: var(--fog); margin-top: 1rem; text-align: center; }
+
+/* ------------------------------------------------------------
+   13. FOOTER
+   ------------------------------------------------------------ */
+.site-footer {
+  background: var(--marine);
+  border-top: 1px solid rgba(201,150,46,0.18);
+  padding: 3.5rem 0 2rem;
+}
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(139,151,172,0.15);
+}
+.footer-tagline {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--gold);
+}
+.footer-socials { display: flex; gap: 1rem; }
+.footer-socials a {
+  width: 40px; height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(201,150,46,0.4);
+  border-radius: 50%;
+  color: var(--ivory);
+  transition: background 0.25s var(--ease), color 0.25s var(--ease);
+}
+.footer-socials a:hover { background: var(--gold); color: var(--marine); }
+.footer-socials svg { width: 18px; height: 18px; }
+.footer-bottom {
+  padding-top: 1.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.84rem;
+  color: var(--fog);
+}
+
+/* ------------------------------------------------------------
+   14. SCROLL REVEAL
+   ------------------------------------------------------------ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+  will-change: opacity, transform;
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ------------------------------------------------------------
+   15. RESPONSIVE
+   ------------------------------------------------------------ */
+@media (max-width: 1024px) {
+  .program { grid-template-columns: 1fr; gap: 2.5rem; }
+  .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+  .testimonials { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  body { font-size: 16px; }
+  .nav__links, .header-cta { display: none; }
+  .hamburger { display: flex; }
+  .services-grid { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+  .hero { padding-top: 7.5rem; }
+}
+
+@media (max-width: 480px) {
+  .gallery { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .contact-form { padding: 1.8rem 1.5rem; }
+  .stat { flex-basis: 100%; }
+  .footer-top { flex-direction: column; text-align: center; }
+}
+
+/* ------------------------------------------------------------
+   16. ACCESSIBILITÉ — reduced motion
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER FIXE
+     ============================================================ -->
+<header class="site-header" id="header">
+  <div class="container header-inner">
+    <a href="#hero" class="logo" aria-label="Salmom Construction — accueil">
+      <span class="logo__main">Salmom</span>
+      <span class="logo__sub">Construction</span>
+    </a>
+
+    <nav class="nav" aria-label="Navigation principale">
+      <ul class="nav__links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#programme">1Mois1Toit</a></li>
+        <li><a href="#realisations">Réalisations</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="btn btn--gold header-cta">Demander un devis</a>
+    </nav>
+
+    <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Overlay mobile -->
+<div class="mobile-overlay" id="mobileMenu" aria-hidden="true">
+  <a href="#services">Services</a>
+  <a href="#programme">1Mois1Toit</a>
+  <a href="#realisations">Réalisations</a>
+  <a href="#contact">Contact</a>
+  <a href="#contact" class="btn btn--gold">Demander un devis</a>
+</div>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero elevation-bg" id="hero">
+  <div class="container hero__inner">
+    <span class="eyebrow hero__eyebrow reveal">Entreprise de Construction · Depuis 2012 · Sénégal</span>
+    <h1 class="reveal">
+      <span class="line-1">Construire avec</span>
+      <span class="line-2">le cœur.</span>
+    </h1>
+    <p class="hero__sub reveal">
+      Construction, conception architecturale et réalisation de plans.
+      Plus de dix ans d'expérience au service de vos projets, au Sénégal
+      et pour la diaspora.
+    </p>
+    <div class="hero__ctas reveal">
+      <a href="#contact" class="btn btn--gold">Demander un devis</a>
+      <a href="#programme" class="btn btn--ghost">Découvrir 1Mois1Toit</a>
+    </div>
+    <div class="hero__stats reveal">
+      <div class="stat">
+        <span class="stat__num">2012</span>
+        <span class="stat__label">Année de création</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num">350+</span>
+        <span class="stat__label">Projets partagés</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num">2 pays</span>
+        <span class="stat__label">France · Sénégal</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SERVICES
+     ============================================================ -->
+<section class="section-light" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" style="color: var(--clay);">Nos services</span>
+      <h2>De la conception à la livraison.</h2>
+      <p>Une chaîne complète de compétences, internalisée et maîtrisée, pour vous accompagner à chaque étape de votre projet de construction.</p>
+    </div>
+
+    <div class="services-grid">
+      <article class="service-card reveal">
+        <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/><path d="M9 11h.01M15 11h.01"/>
+        </svg>
+        <h3>Conception architecturale</h3>
+        <p>Études et plans réalisés par notre équipe, adaptés à votre terrain, votre budget et vos besoins.</p>
+      </article>
+
+      <article class="service-card reveal">
+        <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M2 20h20M4 20V9l5-3 5 3M14 20V6l6 4v10"/><path d="M7 12h.01M7 16h.01"/>
+        </svg>
+        <h3>Construction</h3>
+        <p>Gros œuvre et second œuvre, suivi de chantier rigoureux, du terrassement à la livraison clé en main.</p>
+      </article>
+
+      <article class="service-card reveal">
+        <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 13h6M9 17h4"/>
+        </svg>
+        <h3>Plans &amp; Devis</h3>
+        <p>Plans détaillés et devis transparents, disponibles avant tout engagement, pour un projet maîtrisé.</p>
+      </article>
+
+      <article class="service-card reveal">
+        <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M9 3v18M9 13h6v4H9z"/>
+        </svg>
+        <h3>Façades &amp; Finitions</h3>
+        <p>Travaux de façade soignés, finitions extérieures qui valorisent durablement votre bien.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     1MOIS1TOIT — Programme signature
+     ============================================================ -->
+<section class="section-steel elevation-bg" id="programme">
+  <div class="container">
+    <div class="program">
+      <div class="program__text reveal">
+        <span class="eyebrow">Programme signature</span>
+        <h2>1Mois1Toit — Votre maison, en un mois.</h2>
+        <p>
+          Un programme de construction accélérée pour les projets résidentiels
+          standards, sans compromis sur la qualité. Idéal pour la diaspora qui
+          souhaite avancer vite sur un projet au pays.
+        </p>
+        <div class="program__points">
+          <div class="program__point">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Délai de construction optimisé</span>
+          </div>
+          <div class="program__point">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Suivi photo et vidéo régulier</span>
+          </div>
+          <div class="program__point">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Adapté aux clients à distance (France · Sénégal)</span>
+          </div>
+        </div>
+        <a href="#contact" class="btn btn--gold">En savoir plus sur 1Mois1Toit</a>
+      </div>
+
+      <div class="program__card reveal">
+        <div class="big">1</div>
+        <div class="unit">mois pour bâtir votre toit</div>
+        <p class="desc">Pour les projets résidentiels standards éligibles. Délais indicatifs selon le terrain, les autorisations et la nature du chantier.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROCESSUS
+     ============================================================ -->
+<section class="section-light" id="processus">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" style="color: var(--clay);">Notre méthode</span>
+      <h2>Un accompagnement structuré.</h2>
+      <p>Une démarche claire, du premier échange à la remise des clés, pensée aussi pour les clients qui pilotent leur projet à distance.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal">
+        <h3>Premier contact &amp; cahier des charges</h3>
+        <p>Nous écoutons votre projet, vos contraintes et votre budget pour cadrer le besoin avec précision.</p>
+      </div>
+      <div class="step reveal">
+        <h3>Plans &amp; devis</h3>
+        <p>Conception des plans et remise d'un devis détaillé et transparent, avant tout engagement.</p>
+      </div>
+      <div class="step reveal">
+        <h3>Construction &amp; suivi</h3>
+        <p>Exécution du chantier avec un suivi rigoureux et un reporting photo/vidéo régulier.</p>
+      </div>
+      <div class="step reveal">
+        <h3>Livraison &amp; garantie</h3>
+        <p>Remise des clés, vérifications finales et garanties sur les ouvrages réalisés.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     RÉALISATIONS
+     ============================================================ -->
+<section class="section-marine" id="realisations">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Réalisations</span>
+      <h2>Des projets livrés, au Sénégal.</h2>
+      <p>Un aperçu de notre savoir-faire. Retrouvez l'ensemble de nos chantiers sur notre compte Instagram.</p>
+    </div>
+
+    <div class="gallery">
+      <div class="project reveal">
+        <svg class="project__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg>
+        <div class="project__label"><span class="cat">Résidentiel</span><span class="name">Villa résidentielle — Dakar</span></div>
+      </div>
+      <div class="project reveal">
+        <svg class="project__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 8h.01M15 8h.01M9 12h.01M15 12h.01"/></svg>
+        <div class="project__label"><span class="cat">Collectif</span><span class="name">Immeuble R+2 — Thiès</span></div>
+      </div>
+      <div class="project reveal">
+        <svg class="project__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2v4M5 10v10h14V10M3 10l9-6 9 6"/></svg>
+        <div class="project__label"><span class="cat">1Mois1Toit</span><span class="name">Maison 1Mois1Toit — Mbour</span></div>
+      </div>
+      <div class="project reveal">
+        <svg class="project__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M9 3v18"/></svg>
+        <div class="project__label"><span class="cat">Finitions</span><span class="name">Façade rénovée</span></div>
+      </div>
+      <div class="project reveal">
+        <svg class="project__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/></svg>
+        <div class="project__label"><span class="cat">Conception</span><span class="name">Plan &amp; élévation</span></div>
+      </div>
+      <div class="project reveal">
+        <svg class="project__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 20h20M4 20V9l5-3 5 3M14 20V6l6 4v10"/></svg>
+        <div class="project__label"><span class="cat">Suivi</span><span class="name">Chantier en cours — suivi</span></div>
+      </div>
+    </div>
+
+    <div class="gallery-cta reveal">
+      <a href="https://www.instagram.com/proxysalmom" class="btn btn--ghost" target="_blank" rel="noopener noreferrer">
+        Voir nos réalisations sur Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TÉMOIGNAGES
+     ============================================================ -->
+<section class="section-light" id="temoignages">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow" style="color: var(--clay);">Ils nous ont fait confiance</span>
+      <h2>La confiance, notre fondation.</h2>
+    </div>
+
+    <div class="testimonials">
+      <figure class="testimonial reveal">
+        <div class="testimonial__quote" aria-hidden="true">“</div>
+        <p>Du plan à la livraison, l'équipe a tenu ses engagements. Notre villa à Dakar est exactement ce que nous imaginions, et le suivi a été irréprochable.</p>
+        <figcaption class="testimonial__author">
+          <span class="who">Fatou &amp; Ibrahima D.</span>
+          <span class="where">Dakar</span>
+        </figcaption>
+      </figure>
+
+      <figure class="testimonial reveal">
+        <div class="testimonial__quote" aria-hidden="true">“</div>
+        <p>Sérieux et transparents sur le devis dès le départ. Notre immeuble à Thiès a été suivi avec rigueur, sans mauvaise surprise. Une vraie entreprise structurée.</p>
+        <figcaption class="testimonial__author">
+          <span class="who">Mamadou S.</span>
+          <span class="where">Thiès</span>
+        </figcaption>
+      </figure>
+
+      <figure class="testimonial reveal">
+        <div class="testimonial__quote" aria-hidden="true">“</div>
+        <p>Depuis la France, j'ai pu faire construire au pays en toute confiance. Photos et vidéos régulières, communication fluide malgré la distance. Merci à toute l'équipe.</p>
+        <figcaption class="testimonial__author">
+          <span class="who">Awa N.</span>
+          <span class="where">Diaspora — France</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+     ============================================================ -->
+<section class="section-marine" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <span class="eyebrow">Contact</span>
+        <h2>Parlons de votre projet.</h2>
+        <p>Décrivez-nous votre projet de construction ou de conception. Nous revenons vers vous avec un premier échange et un devis adapté.</p>
+
+        <div class="contact-detail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>+221 77 562 18 10</span>
+        </div>
+        <div class="contact-detail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Sénégal — Dakar &amp; régions</span>
+        </div>
+
+        <div class="contact-socials">
+          <a href="https://www.instagram.com/proxysalmom" class="social-btn" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+            @proxysalmom
+          </a>
+          <a href="https://www.facebook.com/" class="social-btn" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            Salmom Construction
+          </a>
+        </div>
+
+        <div class="diaspora-note">
+          <strong>Clients en France :</strong> accompagnement à distance possible.
+          Suivi photo/vidéo et communication adaptée à la diaspora.
+        </div>
+      </div>
+
+      <!-- Formulaire — à connecter via Web3Forms ou Formspree (voir notes client) -->
+      <form class="contact-form reveal" id="contactForm" action="#" method="post" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Nom complet</label>
+            <input type="text" id="name" name="name" placeholder="Votre nom" required>
+          </div>
+          <div class="field">
+            <label for="phone">Téléphone</label>
+            <input type="tel" id="phone" name="phone" placeholder="+221 / +33" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="vous@exemple.com" required>
+        </div>
+        <div class="field">
+          <label for="subject">Type de projet</label>
+          <select id="subject" name="subject">
+            <option value="construction">Construction neuve</option>
+            <option value="conception">Conception &amp; plans</option>
+            <option value="1mois1toit">Programme 1Mois1Toit</option>
+            <option value="facade">Façades &amp; finitions</option>
+            <option value="autre">Autre / Diaspora</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Votre projet</label>
+          <textarea id="message" name="message" placeholder="Décrivez votre projet, votre localisation et vos délais souhaités…" required></textarea>
+        </div>
+        <button type="submit" class="btn btn--gold">Envoyer ma demande de devis</button>
+        <p class="form-note" id="formNote">Réponse sous 48h ouvrées. Vos données restent confidentielles.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <a href="#hero" class="logo" aria-label="Salmom Construction — accueil">
+        <span class="logo__main">Salmom</span>
+        <span class="logo__sub">Construction</span>
+      </a>
+      <p class="footer-tagline">Construire avec le cœur.</p>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/proxysalmom" target="_blank" rel="noopener noreferrer" aria-label="Instagram @proxysalmom">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+        </a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook Salmom Construction">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Salmom Construction · Entreprise de construction depuis 2012 · Sénégal</span>
+      <span>Conception, réalisation &amp; plans d'architecture</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     SCRIPTS — vanilla, mode strict
+     ============================================================ -->
+<script>
+"use strict";
+
+(function () {
+  /* --- Année dynamique footer --- */
+  var yearEl = document.getElementById("year");
+  if (yearEl) { yearEl.textContent = new Date().getFullYear(); }
+
+  /* --- Header : fond + blur au scroll > 70px --- */
+  var header = document.getElementById("header");
+  function onScroll() {
+    if (window.scrollY > 70) { header.classList.add("scrolled"); }
+    else { header.classList.remove("scrolled"); }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* --- Menu mobile (hamburger + overlay) --- */
+  var hamburger = document.getElementById("hamburger");
+  var overlay = document.getElementById("mobileMenu");
+
+  function setMenu(open) {
+    hamburger.classList.toggle("open", open);
+    overlay.classList.toggle("open", open);
+    hamburger.setAttribute("aria-expanded", open ? "true" : "false");
+    overlay.setAttribute("aria-hidden", open ? "false" : "true");
+    hamburger.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+  hamburger.addEventListener("click", function () {
+    setMenu(!overlay.classList.contains("open"));
+  });
+  overlay.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () { setMenu(false); });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && overlay.classList.contains("open")) { setMenu(false); }
+  });
+
+  /* --- Scroll reveal via IntersectionObserver + stagger --- */
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var revealEls = document.querySelectorAll(".reveal");
+
+  if (reduced || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function (el) { el.classList.add("visible"); });
+  } else {
+    var observer = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var siblings = entry.target.parentElement
+            ? Array.prototype.slice.call(entry.target.parentElement.querySelectorAll(".reveal"))
+            : [];
+          var idx = siblings.indexOf(entry.target);
+          var delay = idx > -1 ? Math.min(idx, 6) * 0.08 : 0;
+          entry.target.style.transitionDelay = delay + "s";
+          entry.target.classList.add("visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: "0px 0px -8% 0px" });
+
+    revealEls.forEach(function (el) { observer.observe(el); });
+  }
+
+  /* --- Scrollspy : lien actif selon la section visible --- */
+  var navLinks = document.querySelectorAll(".nav__links a");
+  var sections = [];
+  navLinks.forEach(function (link) {
+    var id = link.getAttribute("href");
+    if (id && id.charAt(0) === "#") {
+      var sec = document.querySelector(id);
+      if (sec) { sections.push({ link: link, sec: sec }); }
+    }
+  });
+
+  if ("IntersectionObserver" in window && sections.length) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          navLinks.forEach(function (l) { l.classList.remove("active"); });
+          var match = sections.find(function (s) { return s.sec === entry.target; });
+          if (match) { match.link.classList.add("active"); }
+        }
+      });
+    }, { threshold: 0.4, rootMargin: "-30% 0px -55% 0px" });
+    sections.forEach(function (s) { spy.observe(s.sec); });
+  }
+
+  /* --- Formulaire : feedback local (à connecter à Web3Forms/Formspree) --- */
+  var form = document.getElementById("contactForm");
+  var note = document.getElementById("formNote");
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      note.textContent = "Merci ! Votre demande est prête. Connectez le formulaire (Web3Forms / Formspree) pour l'envoi réel.";
+      note.style.color = "var(--gold)";
+      form.reset();
+    });
+  }
+})();
+</script>
+</body>
+</html>
